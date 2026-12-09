@@ -78,7 +78,7 @@ python3 ./om3-scripts/mesh_generation/generate_mesh.py --grid-type=mom --grid-fi
 python3 ./om3-scripts/mesh_generation/generate_rof_weights.py --mesh_filename="$ESMF_MESH_FILE" --weights_filename="$ROF_WEIGHTS_FILE" --nx=$ROF_NX --ny=$ROF_NY
 
 # Create iceberg melt spreading pattern
-python3 ./om3-scripts/rof_pattern_generation/generate_rofi_pattern.py --hgrid-filename=ocean_hgrid.nc --output-filename="$ROFI_SPREAD_FILE" --topog-file=topog.nc
+python3 ./om3-scripts/rof_pattern_generation/generate_rofi_pattern.py --mesh-filename="$ESMF_MESH_FILE" --nx=$ROF_NX --ny=$ROF_NY --output-filename="$ROFI_SPREAD_FILE"
 
 # Generate chlorophyll climatology
 python3 ./om3-scripts/wombat_ic_generation/regrid_forcing.py --forcing-filename=/g/data/ik11/inputs/GlobColour/2026.05.07/cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km-climatology-filled_P1M.nc --hgrid-filename=ocean_hgrid.nc --output-filename=chl_globcolour_monthly_clim.nc
